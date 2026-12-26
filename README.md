@@ -1,6 +1,6 @@
 # Debian sing-box 安装与管理
 
-本脚本（当前版本 `v1.17`）支持 Debian 11（Bullseye）、Debian 12（Bookworm）、Debian 13（Trixie）的 64 位 `amd64` 和 `arm64` 系统，仅提供 root 交互菜单，依赖 `systemd`。
+本脚本（当前版本 `v1.18`）支持 Debian 11（Bullseye）、Debian 12（Bookworm）、Debian 13（Trixie）的 64 位 `amd64` 和 `arm64` 系统，仅提供 root 交互菜单，依赖 `systemd`。
 
 > 注：Debian 11（Bullseye）LTS 已于 2026 年 8 月 31 日结束，若旧镜像软件源返回 404，请先将 APT 源切换至 `archive.debian.org` 再运行安装器。
 
@@ -88,7 +88,7 @@ curl -fL https://github.com/CarterLeeAlt/sing-box/raw/main/install.sh | bash -s 
 | `/etc/sysctl.d/99-bbr.conf` | 持久化 BBR 内核参数（卸载与重装均保留） |
 | `/usr/local/bin/sb`、`/usr/local/bin/sing-box` | 交互菜单入口软链 |
 
-## 旧版升级说明（`v1.14` 及以前 → `v1.17`）
+## 旧版升级说明（`v1.14` 及以前 → `v1.18`）
 
 - `v1.15` 起改为纯交互菜单，移除了命令行子命令模式（仅支持无参启动 `sb` / `sing-box`）；当前支持 Debian 11 / 12 / 13。
 - Caddy 站点配置目录由 `/etc/caddy/233boy` 调整为 `/etc/caddy/sing-box`（不再保留旧目录迁移垫片），且安装器不再向 `/root/.bashrc` 写入别名。
