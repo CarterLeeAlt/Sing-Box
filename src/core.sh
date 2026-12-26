@@ -100,7 +100,12 @@ msg() {
 }
 
 get_uuid() {
-    tmp_uuid=$("$is_core_bin" generate uuid)
+    local result
+    if ! result=$("$is_core_bin" generate uuid) || ! is_test uuid "$result"; then
+        err '无法生成随机 UUID。'
+        return 1
+    fi
+    printf '%s\n' "$result"
 }
 
 _rand_chars() {
@@ -1117,13 +1122,7 @@ _generate_node_fields() {
     local credential_charset='A-Za-z0-9'
     case $is_protocol in
     vmess | vless | tuic)
-        if [[ ! $uuid ]]; then
-            if ! get_uuid || ! is_test uuid "$tmp_uuid"; then
-                err '无法生成随机 UUID。'
-                return 1
-            fi
-            uuid=$tmp_uuid
-        fi
+        [[ $uuid ]] || uuid=$(get_uuid) || return 1
         ;;
     esac
     case $is_protocol in
@@ -1131,8 +1130,8 @@ _generate_node_fields() {
         [[ $password ]] || password=$(_rand_chars "$credential_charset" 20) || return 1
         ;;
     socks)
-        [[ $is_socks_user ]] || is_socks_user=$(_rand_chars 'a-z0-9' 12) || return 1
-        [[ $is_socks_pass ]] || is_socks_pass=$(_rand_chars "$credential_charset" 20) || return 1
+        [[ $is_socks_user ]] || is_socks_user=$(get_uuid) || return 1
+        [[ $is_socks_pass ]] || is_socks_pass=$(get_uuid) || return 1
         ;;
     shadowsocks)
         if [[ ! $ss_method ]] && ! ss_method=$(_random_ss_method); then
